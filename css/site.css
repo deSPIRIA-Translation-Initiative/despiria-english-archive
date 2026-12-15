@@ -633,3 +633,12 @@ figure.scene figcaption b { display: block; font-style: normal; font-weight: nor
 .visits { font-style: italic; }
 .visits b { font-weight: normal; color: var(--gold); }
 @media (max-width: 860px) { .updates li { grid-template-columns: 34px 1fr; } .updates time { grid-column: 1 / -1; } .updates img { width: 34px; height: 34px; } }
+
+/* Collapsible message panel on the patch page (details/summary, closed by default). */
+details.panel > summary { cursor: pointer; list-style: none; }
+details.panel > summary::-webkit-details-marker { display: none; }
+details.panel > summary h2::before { content: "\25B8\00A0"; }
+details.panel[open] > summary h2::before { content: "\25BE\00A0"; }
+details.panel[open] > summary span { display: none; }
+details.panel:not([open]) > summary { border-bottom: 0; }
+details.panel > summary:hover h2 { text-decoration: underline; }
