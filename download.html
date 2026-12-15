@@ -55,12 +55,12 @@
       <h3>On this page</h3>
       <ul>
         <li><a href="#release">Release</a></li>
-        <li><a href="#message">A message</a></li>
         <li><a href="#requirements">Requirements</a></li>
         <li><a href="#install">Install steps</a></li>
         <li><a href="#known-issues">Known issues</a></li>
         <li><a href="#checksums">Checksums</a></li>
         <li><a href="#feedback">Feedback</a></li>
+        <li><a href="#message">A message</a></li>
       </ul>
     </div>
 
@@ -87,54 +87,31 @@
         <img class="dl-relic" src="assets/rip/icons/cube-blue.png" alt="">
         <div>
           <h2>English patch v1.0</h2>
-          <p>The full game in English. Extract the Setup ZIP and run the Windows patcher on your own GDI or CHD dump. 81.3 MB.</p>
+          <p>The full game in English, patched onto your own disc dump. Two ways to get it:</p>
+          <p><strong>xdelta patches</strong> (7.1 MB): Original and Swift pacing, a README, and checksums. Works on any system.<br>
+          <strong>Windows Setup</strong> (81.3 MB): a point-and-click patcher for GDI or CHD dumps.</p>
+          <p>If you're on Linux, or not okay with an Exe, please feel free to download the xdelta if you want to manually patch it yourself.</p>
         </div>
         <div class="dl-actions">
-          <a class="btn btn-primary" href="https://github.com/deSPIRIA-Translation-Initiative/despiria-patcher-releases/releases/download/v1.0.0/deSPIRIA-English-Translation-Setup.zip">Download v1.0</a>
+          <a class="btn btn-primary" href="https://github.com/deSPIRIA-Translation-Initiative/despiria-patcher-releases/releases/download/v1.0.0/deSPIRIA-English-v1.0-xdelta.zip">Download xdelta</a>
+          <a class="btn btn-primary" href="https://github.com/deSPIRIA-Translation-Initiative/despiria-patcher-releases/releases/download/v1.0.0/deSPIRIA-English-Translation-Setup.zip">Download Setup (.exe)</a>
         </div>
       </div>
-      <p id="checksums">SHA-256 of <code>deSPIRIA-English-Translation-Setup.zip</code>: <code style="overflow-wrap:anywhere">429cb67ff6f6bc21504583a5faa0c174586f4449d4643fa3f1e307401fe160a7</code>. The same value is in <code>SHA256SUMS.txt</code> on the <a href="https://github.com/deSPIRIA-Translation-Initiative/despiria-patcher-releases/releases/tag/v1.0.0">release page</a>.</p>
+      <p id="checksums">SHA-256 of <code>deSPIRIA-English-v1.0-xdelta.zip</code>: <code style="overflow-wrap:anywhere">fcb5864a504c39752e98b1107ffc1890656d125f2d7771b5ca8099725b5a1abd</code><br>
+      SHA-256 of <code>deSPIRIA-English-Translation-Setup.zip</code>: <code style="overflow-wrap:anywhere">429cb67ff6f6bc21504583a5faa0c174586f4449d4643fa3f1e307401fe160a7</code><br>
+      The same values are in <code>SHA256SUMS.txt</code> on the <a href="https://github.com/deSPIRIA-Translation-Initiative/despiria-patcher-releases/releases/tag/v1.0.0">release page</a>.</p>
       <div class="notice" style="margin-top:12px">
         <span class="tag">Note</span>
         <p>The installer isn't code-signed, so Windows SmartScreen will probably complain. Check the SHA-256 against the value listed on the release page before you run setup.</p>
       </div>
     </section>
 
-    <details class="panel message" id="message">
-      <summary class="panel-head"><h2>A Message to the Dreamcast Community from DinoJesus</h2><span>Click to read</span></summary>
-      <div class="panel-body">
-        <p>The Dreamcast community has spent the better part of twenty-five years talking about all the incredible Japanese games we never got to play. You'd think that finally getting to play some of them in English would be cause for celebration, but apparently some of you would rather spend your time investigating the people who made it possible.</p>
-        <p>Some of you take issue with my work because I upset the wrong Dreamcast pseudo-authority figure. That turned into accusations of theft that ignored the evidence I provided, a private conversation passed around out of context, information pulled from my private accounts, messages to my wife, and attempts to doxx people on the deSPIRIA team who had nothing to do with any of it.</p>
-        <p>I genuinely want some of you to reflect on how absurd and embarrassing that is. You're invading people's personal lives over an English patch for an obscure Japanese video game.</p>
-        <p>Which brings us to deSPIRIA.</p>
-        <p>For twenty-five years, deSPIRIA sat untranslated. People tried before us, more than once, and the technical hurdles prevented those projects from ever seeing the light of day.</p>
-        <p>We figured it out.</p>
-        <p>Yes, we used AI, and no, this project would not exist without it. The entire point was to make a human translation possible in the first place. We started before Fable even existed. We had Ghidra, a toolchain I built myself, a Dreamcast CPU emulator I wrote from scratch, and a CPU running flat out trying to figure out how this game worked.</p>
-        <p>Nothing about deSPIRIA was built with English in mind. It uses a custom scripting language that nobody had ever documented. Japanese is baked into textures, 1,558 of which had to be checked by hand. Every menu, battle screen, shop and encyclopedia page has its own way of rendering text, and all of it was designed around fixed-width Japanese characters. Almost every screen needed its own solution, and we had to write our own code to accommodate English.</p>
-        <p>I mapped every place Japanese appears in the game at the code level: 3,931 functions, over 12,000 lines of dialogue and roughly 2,370 interface strings.</p>
-        <p>At one point, the game was freezing on actual Dreamcast hardware because a piece of code was accessing memory two bytes off. Emulators didn't give a shit, but an actual Dreamcast would freeze on the first line of dialogue every single time. It took six days to find those two fucking bytes, and considerably longer to properly address the problem.</p>
-        <p>I don't know how some of you think these projects are made, but I can assure you that I didn't ask Claude to translate deSPIRIA one afternoon and go make myself lunch.</p>
-        <p>And none of that engineering would mean much without Rio. I found Rio through his YouTube series, where he asked if anyone could help him bring the game to English. He's incredibly passionate about deSPIRIA, and I'm genuinely happy that I was able to give him and the rest of the team the means to translate a game they love.</p>
-        <p>If you're going to harass people like Rio because you don't approve of the tools I used to make their work possible, you can go to hell.</p>
-        <p>I also find it incredibly funny that nobody seems to have any moral qualms about using Ghidra, a reverse-engineering suite developed by the fucking National Security Agency, but apparently AI-assisted reverse engineering is where some Dreamcast fans draw their ethical line in the sand.</p>
-        <p>You're welcome to dislike AI. You're welcome to dislike my work. You're welcome to refuse to host it. What you're not entitled to do is harass my family and the people I work with because I don't subscribe to your personal philosophy regarding software development.</p>
-        <p>So leave the team alone. If you take issue with the use of AI, direct it at me. I made that call, and I'll answer for it.</p>
-        <p>What I won't do is yield to the purity tests of people who don't understand how AI works and who misrepresent Rio's real, human translation as AI. God forbid the rest of the team felt passionate about this game and about getting it to people in English. What crime did we commit, exactly? The crime of working hard and making something in our free time out of love for a game? We just did it in the most efficient way we could.</p>
-        <p>Someone who doesn't use these tools and doesn't understand them is never going to accept that, no matter what they're shown. I won't humor that ignorance, and I'm not going to apologize for accomplishing something people have been trying to accomplish for a quarter of a century.</p>
-        <p>What I find particularly insufferable about all of this is the arrogance with which some of you look down on people who actually make things. If you're so staunchly opposed to the tools we used, you're more than welcome to independently undertake the same amount of reverse engineering, document the same scripting language, rewrite the same rendering systems and overcome the same hardware limitations without them.</p>
-        <p>I sincerely doubt most of you would get through a fraction of the work involved.</p>
-        <p>That's the funny thing. You can spend the next twenty-five years arguing about whether we should have made deSPIRIA the way we did, and it won't change the fact that somebody can sit down tonight, turn on their Dreamcast and play it in English.</p>
-        <p>All the whining and bitching in the world isn't going to change that. Neither is refusing to host it, banning discussion of it, or whatever other petty shit some of you decide to occupy yourselves with.</p>
-        <p>deSPIRIA is finally playable in English. I'm proud of the work we did, I'm proud of the team, and the website isn't going anywhere.</p>
-        <p>To my fellow JRPG weabs excited to play an interesting, obscure release, I genuinely hope you enjoy the experience. People like you are the reason I do this. To the people who want to cast moral judgement, I say this: play it or don't. I have other things to make.</p>
-      </div>
-    </details>
 
     <section class="panel" id="requirements">
       <div class="panel-head"><h2>Requirements</h2></div>
       <div class="panel-body">
         <ul class="req-list">
-          <li>Windows 10 or 11 and about 3 GB of free space.</li>
+          <li>For the Setup program: Windows 10 or 11 and about 3 GB of free space. The xdelta patches work on any system with <code>xdelta3</code> or a patcher such as Delta Patcher.</li>
           <li>A GDI or CHD image you made from your Japanese deSPIRIA disc.</li>
           <li>An empty output folder for the patched GDI set. For CHD output, convert the finished GDI with <code>chdman</code>.</li>
         </ul>
@@ -149,6 +126,14 @@
           <li>Follow the prompts and select your original disc image and a separate output folder. Choose <strong>Original</strong> for the original pacing or <strong>Swift</strong> for shorter regular fights, fewer random encounters, faster MIND animations, and adjusted rewards.</li>
           <li>Open the finished <code>despiria.gdi</code> in your emulator or load the GDI set on compatible Dreamcast hardware.</li>
         </ol>
+        <h3 class="mini">Manual patch with xdelta</h3>
+        <ol>
+          <li>Extract the xdelta ZIP and pick <strong>Original</strong> or <strong>Swift</strong>.</li>
+          <li>You need a GDI dump whose <code>track03.bin</code> has SHA-256 <code style="overflow-wrap:anywhere">853de3a71900bf9b9b7fd50effd43dcad4bd83cec725ba563ebf625a1bffbb4e</code>. For a CHD, run <code>chdman extractcd -i deSPIRIA.chd -o deSPIRIA.gdi</code> first.</li>
+          <li>Patch it: <code style="overflow-wrap:anywhere">xdelta3 -d -s track03.bin deSPIRIA-English-v1.0-Original.xdelta track03-english.bin</code></li>
+          <li>Replace <code>track03.bin</code> with the patched file, keep the other tracks and the <code>.gdi</code>, and load it as usual. The README lists the expected checksum of the result.</li>
+        </ol>
+        <p class="small">The xdelta gives the same image as Setup. The optional VMU display and the Save Editor are Setup-only.</p>
       </div>
     </section>
 
@@ -185,6 +170,36 @@
         </form>
       </div>
     </section>
+
+    <details class="panel message" id="message">
+      <summary class="panel-head"><h2>A Message to the Dreamcast Community from DinoJesus</h2><span>Click to read</span></summary>
+      <div class="panel-body">
+        <p>The Dreamcast community has spent the better part of twenty-five years talking about all the incredible Japanese games we never got to play. You'd think that finally getting to play some of them in English would be cause for celebration, but apparently some of you would rather spend your time investigating the people who made it possible.</p>
+        <p>Some of you take issue with my work because I upset the wrong Dreamcast pseudo-authority figure. That turned into accusations of theft that ignored the evidence I provided, a private conversation passed around out of context, information pulled from my private accounts, messages to my wife, and attempts to doxx people on the deSPIRIA team who had nothing to do with any of it.</p>
+        <p>I genuinely want some of you to reflect on how absurd and embarrassing that is. You're invading people's personal lives over an English patch for an obscure Japanese video game.</p>
+        <p>Which brings us to deSPIRIA.</p>
+        <p>For twenty-five years, deSPIRIA sat untranslated. People tried before us, more than once, and the technical hurdles prevented those projects from ever seeing the light of day.</p>
+        <p>We figured it out.</p>
+        <p>Yes, we used AI, and no, this project would not exist without it. The entire point was to make a human translation possible in the first place. We started before Fable even existed. We had Ghidra, a toolchain I built myself, a Dreamcast CPU emulator I wrote from scratch, and a CPU running flat out trying to figure out how this game worked.</p>
+        <p>Nothing about deSPIRIA was built with English in mind. It uses a custom scripting language that nobody had ever documented. Japanese is baked into textures, 1,558 of which had to be checked by hand. Every menu, battle screen, shop and encyclopedia page has its own way of rendering text, and all of it was designed around fixed-width Japanese characters. Almost every screen needed its own solution, and we had to write our own code to accommodate English.</p>
+        <p>I mapped every place Japanese appears in the game at the code level: 3,931 functions, over 12,000 lines of dialogue and roughly 2,370 interface strings.</p>
+        <p>At one point, the game was freezing on actual Dreamcast hardware because a piece of code was accessing memory two bytes off. Emulators didn't give a shit, but an actual Dreamcast would freeze on the first line of dialogue every single time. It took six days to find those two fucking bytes, and considerably longer to properly address the problem.</p>
+        <p>I don't know how some of you think these projects are made, but I can assure you that I didn't ask Claude to translate deSPIRIA one afternoon and go make myself lunch.</p>
+        <p>And none of that engineering would mean much without Rio. I found Rio through his YouTube series, where he asked if anyone could help him bring the game to English. He's incredibly passionate about deSPIRIA, and I'm genuinely happy that I was able to give him and the rest of the team the means to translate a game they love.</p>
+        <p>If you're going to harass people like Rio because you don't approve of the tools I used to make their work possible, you can go to hell.</p>
+        <p>I also find it incredibly funny that nobody seems to have any moral qualms about using Ghidra, a reverse-engineering suite developed by the fucking National Security Agency, but apparently AI-assisted reverse engineering is where some Dreamcast fans draw their ethical line in the sand.</p>
+        <p>You're welcome to dislike AI. You're welcome to dislike my work. You're welcome to refuse to host it. What you're not entitled to do is harass my family and the people I work with because I don't subscribe to your personal philosophy regarding software development.</p>
+        <p>So leave the team alone. If you take issue with the use of AI, direct it at me. I made that call, and I'll answer for it.</p>
+        <p>What I won't do is yield to the purity tests of people who don't understand how AI works and who misrepresent Rio's real, human translation as AI. God forbid the rest of the team felt passionate about this game and about getting it to people in English. What crime did we commit, exactly? The crime of working hard and making something in our free time out of love for a game? We just did it in the most efficient way we could.</p>
+        <p>Someone who doesn't use these tools and doesn't understand them is never going to accept that, no matter what they're shown. I won't humor that ignorance, and I'm not going to apologize for accomplishing something people have been trying to accomplish for a quarter of a century.</p>
+        <p>What I find particularly insufferable about all of this is the arrogance with which some of you look down on people who actually make things. If you're so staunchly opposed to the tools we used, you're more than welcome to independently undertake the same amount of reverse engineering, document the same scripting language, rewrite the same rendering systems and overcome the same hardware limitations without them.</p>
+        <p>I sincerely doubt most of you would get through a fraction of the work involved.</p>
+        <p>That's the funny thing. You can spend the next twenty-five years arguing about whether we should have made deSPIRIA the way we did, and it won't change the fact that somebody can sit down tonight, turn on their Dreamcast and play it in English.</p>
+        <p>All the whining and bitching in the world isn't going to change that. Neither is refusing to host it, banning discussion of it, or whatever other petty shit some of you decide to occupy yourselves with.</p>
+        <p>deSPIRIA is finally playable in English. I'm proud of the work we did, I'm proud of the team, and the website isn't going anywhere.</p>
+        <p>To my fellow JRPG weabs excited to play an interesting, obscure release, I genuinely hope you enjoy the experience. People like you are the reason I do this. To the people who want to cast moral judgement, I say this: play it or don't. I have other things to make.</p>
+      </div>
+    </details>
   </main>
 </div>
 
