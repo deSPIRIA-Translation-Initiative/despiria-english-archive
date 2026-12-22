@@ -143,10 +143,12 @@
 
   document.querySelectorAll(".stage-front img").forEach(makeFoe);
 
-  // the homepage sky changes per visit, like the Nerve Tower's random background
+  // the homepage backdrop changes per visit, like the Nerve Tower's random background.
+  // Only the 448x240 plates: the stage draws them at an exact 2x.
+    // Not "bar": it has a Confederate flag on the wall, wrong thing to greet people with.
   var stage = document.querySelector(".stage");
   if (stage) {
-    var sky = pick(["midian-moon", "midian-alley", "eden-b", "tunnel-b", "church-bridge-b", "amagasaki-a"]);
+    var sky = pick(["taofanron", "chapel", "clinic", "factory", "ward", "underpass"]);
     stage.style.backgroundImage = "url(" + R + "places/" + sky + ".jpg)";
   }
 
