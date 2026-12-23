@@ -1,0 +1,65 @@
+name: Publish the site
+
+# Opens the site at midnight Eastern on December 25, 2026, then republishes it
+# whenever main changes. Before that moment every run is a dry run.
+
+on:
+  schedule:
+    # UTC. GitHub can start scheduled runs late, so the early ones start hours
+    # ahead and wait; the later ones only act if the site is still down.
+    - cron: "13 1 25 12 *"
+    - cron: "43 2 25 12 *"
+    - cron: "17 4 25 12 *"
+    - cron: "11 5 25 12 *"
+    - cron: "41 5 25 12 *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+env:
+  OPENS_AT: "2026-12-25T05:00:00Z"
+  SITE: "https://despiria-translation-initiative.github.io/despiria-english-archive/"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    environment:
+      name: github-pages
+    steps:
+      - name: Wait for opening time
+        id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          left=$(( $(date -d "$OPENS_AT" +%s) - $(date +%s) ))
+          echo "now $(date -u +%FT%TZ), opens $OPENS_AT, $left seconds left"
+          if [ "$left" -gt 0 ] && { [ "$EVENT" != schedule ] || [ "$left" -gt 16200 ]; }; then
+            echo "Too early: dry run, nothing gets published."
+            echo "open=no" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          # Backup runs wait a little longer and stand down if the site is up.
+          case "$CRON" in "43 2 "*) extra=180;; "17 4 "*) extra=360;; *) extra=0;; esac
+          if [ "$left" -gt 0 ]; then sleep $(( left + extra )); fi
+          if [ "$EVENT" = schedule ] && curl -sfo /dev/null "$SITE?check=$(date +%s)"; then
+            echo "The site is already up."
+            echo "open=no" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "open=yes" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+      - name: Check the pages are all here
+        run: |
+          test -s index.html && test -s download.html && test -s css/site.css && test -s js/site.js
+          test "$(ls ./*.html | wc -l)" -ge 11
+      - if: steps.gate.outputs.open == 'yes'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - if: steps.gate.outputs.open == 'yes'
+        uses: actions/deploy-pages@v5
