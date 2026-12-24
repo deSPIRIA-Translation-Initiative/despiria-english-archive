@@ -1,17 +1,17 @@
 name: Publish the site
 
-# Opens the site at midnight Eastern on December 25, 2026, then republishes it
+# Opens the site at noon Pacific on December 25, 2026, then republishes it
 # whenever main changes. Before that moment every run is a dry run.
 
 on:
   schedule:
     # UTC. GitHub can start scheduled runs late, so the early ones start hours
     # ahead and wait; the later ones only act if the site is still down.
-    - cron: "13 1 25 12 *"
-    - cron: "43 2 25 12 *"
-    - cron: "17 4 25 12 *"
-    - cron: "11 5 25 12 *"
-    - cron: "41 5 25 12 *"
+    - cron: "13 16 25 12 *"
+    - cron: "43 17 25 12 *"
+    - cron: "17 19 25 12 *"
+    - cron: "11 20 25 12 *"
+    - cron: "41 20 25 12 *"
   push:
     branches: [main]
   workflow_dispatch:
@@ -22,7 +22,7 @@ permissions:
   id-token: write
 
 env:
-  OPENS_AT: "2026-12-25T05:00:00Z"
+  OPENS_AT: "2026-12-25T20:00:00Z"
   SITE: "https://despiria-translation-initiative.github.io/despiria-english-archive/"
 
 jobs:
@@ -45,7 +45,7 @@ jobs:
             echo "open=no" >> "$GITHUB_OUTPUT"; exit 0
           fi
           # Backup runs wait a little longer and stand down if the site is up.
-          case "$CRON" in "43 2 "*) extra=180;; "17 4 "*) extra=360;; *) extra=0;; esac
+          case "$CRON" in "43 17 "*) extra=180;; "17 19 "*) extra=360;; *) extra=0;; esac
           if [ "$left" -gt 0 ]; then sleep $(( left + extra )); fi
           if [ "$EVENT" = schedule ] && curl -sfo /dev/null "$SITE?check=$(date +%s)"; then
             echo "The site is already up."
