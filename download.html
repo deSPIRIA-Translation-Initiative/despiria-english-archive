@@ -77,9 +77,8 @@
       <h1>English Patch</h1>
       <p class="lede">Version 1.0 of the full English translation is out now.</p>
       <div class="facts">
-        <span>Windows 10 / 11</span>
-        <span>GDI or CHD input</span>
-        <span>GDI output</span>
+        <span>Windows, macOS, Linux</span>
+        <span>GDI, CUE/BIN or CHD</span>
         <span>No game data</span>
       </div>
       </div>
@@ -91,18 +90,21 @@
         <img class="dl-relic" src="assets/rip/icons/cube-blue.png" alt="">
         <div>
           <h2>English patch v1.0</h2>
-          <p>The full game in English, patched onto your own disc dump. Two ways to get it:</p>
+          <p>The full game in English, patched onto your own disc dump. Three ways to get it:</p>
           <p><strong>xdelta patches</strong> (7.1 MB): Original and Swift pacing, a README, and checksums. Works on any system.<br>
-          <strong>Windows Setup</strong> (81.2 MB): a point-and-click patcher for GDI or CHD dumps.</p>
-          <p>If you're on Linux, or not okay with an Exe, please feel free to download the xdelta if you want to manually patch it yourself.</p>
+          <strong>Windows Setup</strong> (81.2 MB): a point-and-click patcher for GDI or CHD dumps.<br>
+          <strong>DCP patches</strong> (5.7 MB): Original and Swift pacing for <a href="https://github.com/DerekPascarella/UniversalDreamcastPatcher">Universal Dreamcast Patcher</a> on Windows, macOS, or Linux. Works with GDI, CUE/BIN, or CHD dumps.</p>
+          <p>If you're on macOS or Linux, or not okay with an Exe, the DCP is the easiest way. If you want to manually patch it yourself, please feel free to download the xdelta.</p>
         </div>
         <div class="dl-actions">
           <a class="btn btn-primary" href="https://github.com/deSPIRIA-Translation-Initiative/despiria-patcher-releases/releases/download/v1.0.0/deSPIRIA-English-v1.0-xdelta.zip">Download xdelta</a>
           <a class="btn btn-primary" href="https://github.com/deSPIRIA-Translation-Initiative/despiria-patcher-releases/releases/download/v1.0.0/deSPIRIA-English-Translation-Setup.zip">Download Windows Setup</a>
+          <a class="btn btn-primary" href="https://github.com/deSPIRIA-Translation-Initiative/despiria-patcher-releases/releases/download/v1.0.0/deSPIRIA-English-v1.0-dcp.zip">Download DCP</a>
         </div>
       </div>
       <p id="checksums">SHA-256 of <code>deSPIRIA-English-v1.0-xdelta.zip</code>: <code style="overflow-wrap:anywhere">50bf148c9f7dc56b8f17f741219f7eeb11bc33ef6fe53e8f7875f3a4135ca587</code><br>
       SHA-256 of <code>deSPIRIA-English-Translation-Setup.zip</code>: <code style="overflow-wrap:anywhere">1720ab493c25cea4bddd665c4948e9d47ac5161d7d3907328eaeecfd68d958c3</code><br>
+      SHA-256 of <code>deSPIRIA-English-v1.0-dcp.zip</code>: <code style="overflow-wrap:anywhere">017ed76a9c997e15e19897fed92f7286f1821504523fdc91e4672e019859a886</code><br>
       The same values are in <code>SHA256SUMS.txt</code> on the <a href="https://github.com/deSPIRIA-Translation-Initiative/despiria-patcher-releases/releases/tag/v1.0.0">release page</a>.</p>
       <div class="notice" style="margin-top:12px">
         <span class="tag">Note</span>
@@ -125,9 +127,11 @@
       <div class="panel-head"><h2>Requirements</h2></div>
       <div class="panel-body">
         <ul class="req-list">
-          <li>For the Setup program: Windows 10 or 11 and about 3 GB of free space. The xdelta patches work on any system with <code>xdelta3</code> or a patcher such as Delta Patcher.</li>
-          <li>A GDI or CHD image you made from your Japanese deSPIRIA disc.</li>
-          <li>An empty output folder for the patched GDI set. For CHD output, convert the finished GDI with <code>chdman</code>.</li>
+          <li>For the Setup program: Windows 10 or 11 and about 3 GB of free space.</li>
+          <li>For the DCP patches: <a href="https://github.com/DerekPascarella/UniversalDreamcastPatcher">Universal Dreamcast Patcher</a> 2.1.9 or newer, on Windows, macOS, or Linux.</li>
+          <li>For the xdelta patches: any system with <code>xdelta3</code> or a patcher such as Delta Patcher.</li>
+          <li>A GDI or CHD image you made from your Japanese deSPIRIA disc. The DCP patches also accept a Redump CUE/BIN.</li>
+          <li>An empty output folder for the patched game. Setup and xdelta give you a GDI, which <code>chdman</code> can convert to CHD. Universal Dreamcast Patcher can write GDI, CUE/BIN, or CHD directly.</li>
         </ul>
       </div>
     </section>
@@ -135,11 +139,20 @@
     <section class="panel" id="install">
       <div class="panel-head"><h2>Install</h2></div>
       <div class="panel-body">
+        <h3 class="mini">Windows Setup</h3>
         <ol>
           <li>Extract the entire ZIP, then open the setup program from the extracted folder.</li>
           <li>Follow the prompts and select your original disc image and a separate output folder. Choose <strong>Original</strong> for the original pacing or <strong>Swift</strong> for shorter regular fights, fewer random encounters, faster MIND animations, and adjusted rewards.</li>
           <li>Open the finished <code>despiria.gdi</code> in your emulator or load the GDI set on compatible Dreamcast hardware.</li>
         </ol>
+        <h3 class="mini">DCP patch on Windows, macOS, or Linux</h3>
+        <ol>
+          <li>Download the latest <a href="https://github.com/DerekPascarella/UniversalDreamcastPatcher/releases/latest">Universal Dreamcast Patcher</a> for your system. Use 2.1.9 or newer.</li>
+          <li>Extract the DCP ZIP and pick <strong>Original</strong> or <strong>Swift</strong>.</li>
+          <li>In the patcher's <strong>Apply Patch</strong> tab, choose your original <code>.gdi</code>, <code>.cue</code>, or <code>.chd</code>, the <code>.dcp</code> file, and an output folder.</li>
+          <li>Pick GDI, CUE/BIN, or CHD output, click <strong>Apply Patch</strong>, and load the result as usual.</li>
+        </ol>
+        <p class="small">The patcher rebuilds the disc image, so its checksums won't match the xdelta ones. The game files inside are the same. The README in the ZIP lists the checksums to expect for GDI output.</p>
         <h3 class="mini">Manual patch with xdelta</h3>
         <ol>
           <li>Extract the xdelta ZIP and pick <strong>Original</strong> or <strong>Swift</strong>.</li>
@@ -147,7 +160,7 @@
           <li>Patch it: <code style="overflow-wrap:anywhere">xdelta3 -d -s track03.bin deSPIRIA-English-v1.0-Original.xdelta track03-english.bin</code></li>
           <li>Replace <code>track03.bin</code> with the patched file, keep the other tracks and the <code>.gdi</code>, and load it as usual. The README lists the expected checksum of the result.</li>
         </ol>
-        <p class="small">The xdelta gives the same image as Setup. The optional VMU display and the Save Editor are Setup-only.</p>
+        <p class="small">The xdelta gives the same image as Setup. The optional VMU display and the Save Editor are Setup-only, so the DCP patches leave them out too.</p>
       </div>
     </section>
 
